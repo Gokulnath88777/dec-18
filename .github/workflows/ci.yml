@@ -1,18 +1,19 @@
-name: Application build and test 
+name: Application build and test  # workflow name
 on:
+  # trigger based on the push event
   # push:
-  #   branches: [main,dev]
-  workflow_dispatch:
-
+  #   branches: [main, dev]
+  workflow_dispatch:   # manual trigger -> "Run workflow" button
 jobs:
-  build:
-     runs-on: ubuntu-latest
-     steps:
-      - name: Checkout code
+  build:               # job name
+    runs-on: ubuntu-latest   # runner OS
+    steps:
+      - name: Checkout code        # get the repo files
         uses: actions/checkout@v7
-      - name: list the content
+      - name: list the content     # show the files in the repo
         run: ls
+      # mvn is a build tool
       - name: mvn build
-        run: mvn clean install -DskipTests=true
+        run: mvn clean install -DskipTests=true   # create the jar,don't run tests
       - name: mvn testing
-        run: mvn test
+        run: mvn test                             # run the unit tests
