@@ -1,6 +1,7 @@
 name: Application build and test 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main,dev]
 
 jobs:
   build:
@@ -10,4 +11,7 @@ jobs:
         uses: actions/checkout@v7
       - name: list the content
         run: ls
-  
+      - name: mvn build
+        run: mvn clean install -DskipTests=true
+      - name: mvn testing
+        run: mvn test
